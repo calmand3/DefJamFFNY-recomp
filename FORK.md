@@ -84,8 +84,18 @@ Rewrite this section at the end of each session.
 - **Where work can run.** A cloud agent session has no dump and cannot build or run the game: it can read,
   research, design, and write code and unit tests. Building and running need the owner's computer with their
   own dump (`docs/build-and-play.md`, `docs/build-macos-linux.md`).
-- **Next:** get the stock build running on the owner's computer; make an inheriting fighter pack to prove the
-  install loop; export one retail donor and print its geometry and skin metadata; then write the GLB converter.
+- 2026-11-12, owner's computer: stock build `win-x64-release` present, data folder `C:\DJFFNY-data`. First pack
+  `fork-first-fighter` (Vex, inherits `retail/solo`) validates, is installed and enabled, and **played a full
+  match on Windows** through `fighter-runtime-probe.py` (menu identities and combat assertions passed; not yet
+  through the launcher's Play path). All 75 retail appearances exported and measured;
+  numbers and the converter design: `docs/fork/research/track-a-donor-survey-2026-11-12.md`.
+- Python on this computer is not on PATH: use `C:\Users\<user>\AppData\Local\Programs\Python\Python312`.
+- 2026-11-12: converter back half in `tools/fighter_convert/` (decode, re-cut to 40-row meshes, strips, write
+  into the donor template). Round trip of Solo validates and played a full match on Windows with the body intact.
+- 2026-11-12: front half started (`convert.py`, `transfer.py`, `glb.py`). Solo's body on House's rig with all
+  weights transferred from House's surface validates and played a full match on Windows, intact at fight distance.
+- **Next:** needs a first generated GLB from the owner (T-pose, about 6,000 triangles, one base-colour texture).
+  Then: GLB orientation and winding, texture bake to the native atlas, joint-based fit; donor `retail/house`.
 
 ## 7. Open questions for the owner
 
