@@ -1,6 +1,7 @@
 # Fork instructions: calmand3/DefJamFFNY-recomp
 
-This repository is a fork of `vyanhursky/DefJamFFNY-recomp`, taken at `v1.2.0-beta.2` (b9b6201, 2026-11-12).
+This repository is a fork of `vyanhursky/DefJamFFNY-recomp`, taken at `v1.2.0-beta.2` (b9b6201, 2026-11-12);
+last upstream sync `v1.3.0` (a7ef897) on 2026-11-30, on branch `fork/sync-upstream-v1.3.0`.
 `AGENTS.md` and `PROGRESS.md` are the upstream project's files and describe its owner's (Vlad's) process.
 **This file is the fork's own instruction set. Where it and `AGENTS.md` disagree, this file wins.** Everything
 `AGENTS.md` says that is not changed here (tools, playbooks, the working loop, the hygiene rules) still applies.
@@ -94,6 +95,23 @@ Rewrite this section at the end of each session.
   into the donor template). Round trip of Solo validates and played a full match on Windows with the body intact.
 - 2026-11-12: front half started (`convert.py`, `transfer.py`, `glb.py`). Solo's body on House's rig with all
   weights transferred from House's surface validates and played a full match on Windows, intact at fight distance.
+- 2026-11-30: upstream `v1.3.0` (a7ef897, 241 commits) merged into branch `fork/sync-upstream-v1.3.0`, no
+  conflicts; toolkit submodule moved to 372b899; re-lift and `win-x64-release` build done. Not pushed, not merged
+  into the fork's main. Evidence on Windows, against a disposable data folder (`logs/sync-regress-data`):
+  `regress.py --quick` game checks m2, m3, m4a and fight pass; the converted fighter (Solo's body on House's rig)
+  validates and played a full match through the probe. Unit tests: 1,976 pass; 8 files cannot be collected and
+  1 test fails for lack of Pillow under Python 3.12; 4 tests in `test_setup_paths.py` fail with
+  `KeyError: 'files'` (upstream's Windows setup code, cause not looked into).
+- **Owner's data folder is blocked for the new build.** v1.3.0 moves fighter-mod saves back into `save/` at
+  start. The managed saves from the owner's play on 2026-11-13 (`<data>/mod-manager/fighter-profiles/generations`)
+  deny access to a non-elevated process, so the game stops with "Access is denied" and changes nothing. Fix,
+  from an elevated terminal: `icacls C:\DJFFNY-data\mod-manager\fighter-profiles /reset /T`. Run the game and
+  the build tools from a normal terminal from now on.
+- Changed upstream: the probe has no `--profile-store`; `mods.py` has `fighter-prepare` in place of
+  `fighter-session`; harness runs now prepare enabled fighter packs from the data folder.
+- Owner hears short audio cuts in fights. Logs show XAudio2 underruns in every fight: 3 to 5 per match on the
+  new build, 6 to 9 (once 201) on the build before the merge, so the sync did not introduce them. Not
+  investigated further; the recorder's audio analysis needs NumPy and Pillow.
 - **Next:** needs a first generated GLB from the owner (T-pose, about 6,000 triangles, one base-colour texture).
   Then: GLB orientation and winding, texture bake to the native atlas, joint-based fit; donor `retail/house`.
 
